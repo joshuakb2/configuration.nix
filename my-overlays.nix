@@ -118,7 +118,7 @@ let
 
     # Defined here instead of flake.nix because not all my hosts can fetch this path!
     joshua_bakers_qa_scripts =
-      (builtins.getFlake "git+ssh://git@git.eng.enseo.com/srv/git/joshua_bakers_qa_scripts.git?rev=4c9bec862cf99ca2f282004afaccb3c7aff480ea")
+      (builtins.getFlake "git+ssh://git@git.eng.enseo.com/srv/git/joshua_bakers_qa_scripts.git?rev=fcb5dcc9d08c7c20e0cc6b642f4945f7ab3bd05a")
       .packages.${system};
 
     waypipe = prev.runCommand "waypipe" { } ''

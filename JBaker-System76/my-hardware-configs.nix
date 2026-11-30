@@ -25,6 +25,7 @@
     "nix-command"
     "flakes"
   ];
+  nix.settings.keep-outputs = true; # Keep build-time dependencies
 
   # Lanzaboote replaces systemd-boot
   boot.loader.systemd-boot.enable = lib.mkForce false;
@@ -35,6 +36,7 @@
     "/dev/disk/by-uuid/488571b0-64c3-4bc1-a70c-80251342aa41";
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.initrd.kernelModules = [ "i915" ];
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
   josh.username = "jbaker";
   users.users.${config.josh.username} = {
@@ -68,6 +70,7 @@
     amazon-ecs-cli
     awscli2
     cvs
+    devcontainer
     enseo-vpn
     ffmpeg
     iptables
@@ -142,6 +145,12 @@
     "Joshua"
   ];
 
+  # 19467 is the external port I use when port forwarding from a NAT router,
+  # but there's no NAT when using IPv6, so it's helpful to also listen on this port.
+  services.openssh.ports = [
+    22
+    19467
+  ];
   services.openssh.settings.PasswordAuthentication = false;
 
   services.logind.settings.Login.HandleLidSwitch = "ignore";
@@ -162,6 +171,7 @@
 
   services.nginx = {
     enable = true;
+    defaultHTTPListenPort = 8082;
     virtualHosts."localhost" = {
       locations."/" = {
         root = "/var/www/html";
