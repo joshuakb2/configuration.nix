@@ -116,6 +116,18 @@
   boot.supportedFilesystems = [ "ntfs" ];
 
   age.identityPaths = [ "/root/.ssh/id_ed25519" ];
+  age.secrets.ddns-updater-config = {
+    file = ../secrets/ddns-updater-config-JBaker-System76.age;
+  };
+
+  services.ddns-updater.enable = true;
+  services.ddns-updater.environment = {
+    CONFIG_FILEPATH = "%d/config"; # %d goes to $CREDENTIALS_DIRECTORY
+    LISTENING_ADDRESS = ":17934"; # Default port of 8000 is usually already in use
+  };
+  systemd.services.ddns-updater.serviceConfig = {
+    LoadCredential = "config:${config.age.secrets.ddns-updater-config.path}";
+  };
 
   nmconnections = [
     "FortressOfSolitude"

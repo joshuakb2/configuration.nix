@@ -18,7 +18,7 @@ let
   secretFiles = [
     "ddns-updater-config-JBaker-Area51.age"
     "ddns-updater-config-Joshua-PC.age"
-    "ddns-updater-config-JBaker-Thinkpad.age"
+    "ddns-updater-config-JBaker-System76.age"
     "nix-serve.key.age"
     "nmconnections/FortressOfSolitude.nmconnection.age"
     "nmconnections/Enseo_Auth.nmconnection.age"
