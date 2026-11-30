@@ -26,7 +26,10 @@
     "flakes"
   ];
 
-  boot.loader.systemd-boot.enable = true;
+  # Lanzaboote replaces systemd-boot
+  boot.loader.systemd-boot.enable = lib.mkForce false;
+  boot.lanzaboote.enable = true;
+  boot.lanzaboote.pkiBundle = "/var/lib/sbctl";
   boot.loader.efi.canTouchEfiVariables = true;
   boot.initrd.luks.devices.cryptroot.device =
     "/dev/disk/by-uuid/488571b0-64c3-4bc1-a70c-80251342aa41";
