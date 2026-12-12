@@ -78,6 +78,7 @@
 
       services.nix-serve = lib.mkIf cfg.nixServe.enable {
         enable = true;
+        package = pkgs.nix-serve-ng;
         bindAddress = "127.0.0.1"; # only supports IPv4 addresses. We have to use nginx to reverse proxy for IPv6 support :(
         port = 6322;
         secretKeyFile = config.age.secrets.nix-serve-private-key.path;
