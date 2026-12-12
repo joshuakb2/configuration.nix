@@ -68,7 +68,7 @@
     fixed-cidr-v6 = "fdbc:fea6:3ead::/64";
   };
 
-  virtualisation.virtualbox.host.enable = false; # true; TODO: track bug https://github.com/NixOS/nixpkgs/issues/575192
+  virtualisation.virtualbox.host.enable = true;
 
   boot.supportedFilesystems = [ "ntfs" ];
 
@@ -162,7 +162,7 @@
 
   # Needed for aqueduct
   services.avahi.enable = true;
-  services.avahi.publish.enable = true;
+  services.avahi.settings.publish.disable-publishing = false;
 
   services.httpd = {
     enable = true;

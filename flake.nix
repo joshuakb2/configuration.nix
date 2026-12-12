@@ -2,7 +2,7 @@
   description = "Flake for Joshua Baker's devices";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/pull/575861/head";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-25-11.url = "github:NixOS/nixpkgs/nixos-25.11";
     nixpkgs-latest.url = "github:NixOS/nixpkgs/nixos-unstable";
     neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
@@ -24,6 +24,10 @@
     };
 
     fingerprint-sensor.url = "github:ahbnr/nixos-06cb-009a-fingerprint-sensor";
+    niri = {
+      url = "github:niri-wm/niri";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -32,6 +36,7 @@
       flake-overlays = {
         nixpkgs.overlays = [
           inputs.neovim-nightly-overlay.overlays.default
+          inputs.niri.overlays.default
         ];
       };
       other-nixpkgs-args = system: {
@@ -89,12 +94,12 @@
           home-manager = inputs.home-manager;
         };
 
-	JBaker-System76 = {
+        JBaker-System76 = {
           system = "x86_64-linux";
           configPath = ./JBaker-System76;
           nixpkgs = nixpkgs;
           home-manager = inputs.home-manager;
-	};
+        };
 
         JBaker-Thinkpad = {
           system = "x86_64-linux";

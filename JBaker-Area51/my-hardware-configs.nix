@@ -30,7 +30,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.initrd.luks.devices.cryptroot.device =
     "/dev/disk/by-uuid/2a4cd9ff-b71f-4ebc-af6b-e473cff1bfa7";
-  boot.kernelPackages = pkgs.linuxPackages_6_19;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.initrd.kernelModules = [ "i915" ];
 
   josh.username = "jbaker";
@@ -107,8 +107,7 @@
     ];
   };
 
-  # Temporarily disabled due to build failure: https://github.com/NixOS/nixpkgs/issues/491434
-  # virtualisation.virtualbox.host.enable = true;
+  virtualisation.virtualbox.host.enable = true;
 
   boot.supportedFilesystems = [ "ntfs" ];
 
@@ -204,7 +203,7 @@
 
   # Needed for aqueduct
   services.avahi.enable = true;
-  services.avahi.publish.enable = true;
+  services.avahi.settings.publish.disable-publishing = false;
 
   services.httpd = {
     enable = true;

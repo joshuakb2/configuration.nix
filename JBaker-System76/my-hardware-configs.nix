@@ -116,8 +116,7 @@
     ];
   };
 
-  # Temporarily disabled due to build failure: https://github.com/NixOS/nixpkgs/issues/491434
-  # virtualisation.virtualbox.host.enable = true;
+  virtualisation.virtualbox.host.enable = true;
 
   boot.supportedFilesystems = [ "ntfs" ];
 
@@ -165,7 +164,7 @@
 
   # Needed for aqueduct
   services.avahi.enable = true;
-  services.avahi.publish.enable = true;
+  services.avahi.settings.publish.disable-publishing = false;
 
   services.fwupd.enable = true;
 

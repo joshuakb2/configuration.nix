@@ -127,7 +127,7 @@ in
   services.fail2ban.enable = true;
   services.fail2ban.maxretry = 5;
 
-  virtualisation.virtualbox.host.enable = false; # true; TODO: track bug https://github.com/NixOS/nixpkgs/issues/575192
+  virtualisation.virtualbox.host.enable = true;
   virtualisation.waydroid.enable = true;
 
   services.nginx = {

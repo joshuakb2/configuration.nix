@@ -105,7 +105,7 @@ in
       services.desktopManager.cosmic.enable = cosmic;
       services.desktopManager.gnome.enable = gnome;
       services.desktopManager.plasma6.enable = plasma;
-      services.xserver.desktopManager.cinnamon.enable = cinnamon;
+      services.desktopManager.cinnamon.enable = cinnamon;
       programs.hyprland.enable = hyprland;
       programs.niri.enable = niri;
       # useNautilus breaks the file picker.
