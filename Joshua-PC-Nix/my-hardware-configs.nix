@@ -72,7 +72,24 @@ in
     ffmpeg
     gamescope
     retroarch
-  ];
+  ] ++ (
+    let
+      envVars = lib.toShellVars (
+        lib.filterAttrs (name: _: name != "PATH") config.systemd.services.immich-server.environment
+      );
+      immich-admin = pkgs.writeShellScriptBin "immich-admin"  ''
+        set -a
+        ${envVars}
+        set +a
+
+        sudo -u immich -g redis-immich ${pkgs.immich}/bin/immich-admin "$@"
+      '';
+    in
+    if config.services.immich.enable then
+      [ immich-admin ]
+    else
+      [ ]
+  );
 
   # Necessary for makemkv to find optical drives
   boot.kernelModules = [ "sg" ];
@@ -211,7 +228,10 @@ in
   };
   # Prevent /var/lib/immich from being created by systemd. It's an NFS mount.
   systemd.services.immich-server.serviceConfig.StateDirectory = lib.mkForce null;
-  users.users.immich.extraGroups = [ "video" "render" ];
+  users.users.immich.extraGroups = [
+    "video"
+    "render"
+  ];
 
   systemd.tmpfiles.rules = [
     # First delete the file if it's already there
@@ -248,16 +268,15 @@ in
 
   services.restic.backups = {
     home = {
-      # initialize = true;
       createWrapper = true;
-      repository = "rest:http://josh-data/";
+      repository = "rest:http://josh-data.internal/";
       dynamicFilesFrom = ''
         for f in /home/joshua/*; do
           if ! [[ -e $f ]]; then continue; fi
           echo "$f"
         done
-        for f in /home/joshua/.*; do
-          if ! [[ -e $f && $f == .config ]]; then continue; fi
+        for f in /home/joshua/.config/*; do
+          if [[ ! -e $f ]]; then continue; fi
           echo "$f"
         done
       '';
