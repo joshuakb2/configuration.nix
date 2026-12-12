@@ -51,6 +51,11 @@
     fsType = "nfs4";
   };
 
+  fileSystems."/josh-data-torrents" =
+    { device = "josh-data:/torrents";
+      fsType = "nfs4";
+    };
+
   swapDevices = [
     { device = "/dev/disk/by-uuid/9074b4fd-87eb-4a48-972d-f2d41b4033b5"; }
   ];
