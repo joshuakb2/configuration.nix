@@ -111,7 +111,7 @@
 
   boot.supportedFilesystems = [ "ntfs" ];
 
-  age.identityPaths = [ "/root/.ssh/id_ed25519" ];
+  age.identityPaths = [ "/root/age_pq.key" ];
   age.secrets.ddns-updater-config.file = ../secrets/ddns-updater-config-JBaker-Area51.age;
 
   # Can't decide whether the new Alienware laptop or the old Thinkpad laptop should get work.joshuabaker.me. For now, let the old one keep it.

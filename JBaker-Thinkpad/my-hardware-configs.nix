@@ -79,7 +79,7 @@
   ];
   boot.binfmt.preferStaticEmulators = true;
 
-  age.identityPaths = [ "/root/.ssh/id_ed25519" ];
+  age.identityPaths = [ "/root/age_pq.key" ];
 
   nmconnections = [
     "FortressOfSolitude"

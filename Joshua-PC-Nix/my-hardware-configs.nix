@@ -192,7 +192,7 @@ in
     defaults.email = "joshuakb2@gmail.com";
   };
 
-  age.identityPaths = [ "/root/.ssh/id_ed25519" ];
+  age.identityPaths = [ "/root/age_pq.key" ];
   age.secrets.ddns-updater-config.file = ../secrets/ddns-updater-config-Joshua-PC.age;
   age.secrets.qbittorrent-env.file = ../secrets/qbittorrent-env.age;
   age.secrets.restic-password.file = ../secrets/restic-password;

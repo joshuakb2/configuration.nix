@@ -58,7 +58,7 @@
     "Joshua"
   ];
 
-  age.identityPaths = [ "/root/.ssh/id_ed25519" ];
+  age.identityPaths = [ "/root/age_pq.key" ];
 
   services.logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
 

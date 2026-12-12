@@ -1,18 +1,14 @@
 let
-  Joshua-PC = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGYEtwhOUhooRNQ2KX/tQOyjQ+H3xRQcl87B2gGk3yp2";
-  JBaker-Area51 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBPKtl1XO7cA6xD1Mo7MhQWnryhKI2lYAAfm1OhY4W9I";
-  JBaker-System76 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFp5ZCtrV9VNe/sCmQcRiIRaXMhIrH0Km7JBgDtMTqJ+";
-  JBaker-Thinkpad = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFroq4+XRzI2mZtA4FQjV41vjx2eLln/C3n0NLMloTHH";
-  joshuabaker-me = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPhWVW7ixMAKKsO9V/JLyt1FGkNtkAlLa1ttLpk6BmIL";
-  Joshua-X1 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHoxcnKNlQTtFnf3jhrxEXGPZhvjwTlvZKgCjvNPOov3 root@Joshua-X1";
+  Joshua-PC = builtins.readFile public_keys/Joshua-PC.pub;
+  # JBaker-Area51 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBPKtl1XO7cA6xD1Mo7MhQWnryhKI2lYAAfm1OhY4W9I";
+  JBaker-System76 = builtins.readFile public_keys/JBaker-System76.pub;
+  joshuabaker-me = builtins.readFile public_keys/joshuabaker-me.pub;
 
   publicKeys = [
     Joshua-PC
-    JBaker-Area51
+    # JBaker-Area51
     JBaker-System76
-    JBaker-Thinkpad
     joshuabaker-me
-    Joshua-X1
   ];
 
   secretFiles = [
