@@ -487,11 +487,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1778517582,
-        "narHash": "sha256-NWJR3r8JWzepLo+zc0dx/xVyDrkdpMvcsda1V5nQgsM=",
+        "lastModified": 1795566336,
+        "narHash": "sha256-uyUrBRtlaCnx6JE2Rczgoo3Z+10AubKqY5013Swa6Og=",
         "owner": "joshuakb2",
         "repo": "qbittorrent-protonvpn-docker",
-        "rev": "1ba9d9799c53059dcd8f2277577fda2e70cda12c",
+        "rev": "9032d3cf72d9cb3715d8896addf79a8042104432",
         "type": "github"
       },
       "original": {
