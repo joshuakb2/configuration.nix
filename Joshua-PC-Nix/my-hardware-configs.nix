@@ -107,11 +107,11 @@ in
     options = [ "bind" ];
   };
 
-  networking.hosts."2605:b40:1421:2b04:e3e1:1b55:3d2a:7574" = [
+  networking.hosts."2605:b40:1421:2b00:1726:2a37:11bf:8c85" = [
     "e3.custom.local"
     "docker.enseo.com"
   ];
-  networking.hosts."192.168.1.119" = [
+  networking.hosts."192.168.1.246" = [
     "e3.custom.local"
     "docker.enseo.com"
   ];
