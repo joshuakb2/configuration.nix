@@ -94,6 +94,7 @@
     keepass
     mplayer
     mpv
+    neovide
     pavucontrol
     proton-authenticator
     qpwgraph

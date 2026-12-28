@@ -153,6 +153,7 @@ let
     amazon-ecs-cli = nixpkgs-25-11.amazon-ecs-cli;
     makemkv = nixpkgs-25-11.makemkv;
 
+    neovide = prev.neovide.overrideAttrs { doCheck = false; };
 
     gnucash = prev.gnucash.overrideAttrs (
       finalAttrs: prevAttrs: {
