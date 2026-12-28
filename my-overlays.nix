@@ -174,6 +174,9 @@ let
           --unset ENABLE_HDR_WSI
       '';
     });
+
+    immich-ml = final.callPackage ./custom-packages/immich/immich-ml/package.nix { };
+    immich = final.callPackage ./custom-packages/immich/package.nix { };
   };
 in
 {
